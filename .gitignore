@@ -22,3 +22,6 @@ staticfiles/
 # OS
 .DS_Store
 Thumbs.db
+
+#environment policy
+.env

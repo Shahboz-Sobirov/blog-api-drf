@@ -1,91 +1,38 @@
 # Blog REST API
 
-A simple and secure Blog REST API built with Django Rest Framework.
+A simple and secure Blog REST API built with **Django REST Framework**.
 
 ## 🚀 Features
-- Custom User model (email based authentication)
+
+- Custom user model (email-based authentication)
 - JWT Authentication (access & refresh tokens)
-- Create, Read, Update, Delete (CRUD) blog posts
-- Object-level permissions (only author can edit/delete)
-- Public post listing
-- Admin panel support
+- CRUD operations for blog posts
+- Author-only update & delete permissions
+- Pagination (PageNumberPagination)
+- Filtering, search and ordering
+- Swagger / OpenAPI documentation
+- Clean and scalable project structure
+
+---
 
 ## 🛠 Tech Stack
+
 - Python
 - Django
-- Django Rest Framework
-- Simple JWT
+- Django REST Framework
+- SimpleJWT
+- drf-spectacular (Swagger / OpenAPI)
 - SQLite (development)
-- Postman (API testing)
 
-## 🔐 Authentication
-JWT authentication is used.
+---
 
-### Login
-**POST**
+## ⚙️ Installation
 
-/api/auth/login/
+```bash
+git clone https://github.com/Shahboz-Sobirov/blog-api-drf.git
+cd blog-api-drf
 
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
 
-Request body:
-```json
-{
-  "email": "user@gmail.com",
-  "password": "password"
-}
-
-
-Response:
-
-{
-  "refresh": "...",
-  "access": "..."
-}
-
-
-Use access token as:
-
-Authorization: Bearer ACCESS_TOKEN
-
-👤 User
-Get current user profile
-
-GET
-
-/api/users/me/
-
-📝 Posts API
-List posts (public)
-
-GET
-
-/api/posts/
-
-Create post (JWT required)
-
-POST
-
-/api/posts/
-
-{
-  "title": "My first post",
-  "body": "This is my first blog post"
-}
-
-Get single post
-
-GET
-
-/api/posts/{id}/
-
-Update post (author only)
-
-PUT / PATCH
-
-/api/posts/{id}/
-
-Delete post (author only)
-
-DELETE
-
-/api/posts/{id}/
+pip install -r requirements.txt
